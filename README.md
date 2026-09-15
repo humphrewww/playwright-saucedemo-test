@@ -1,0 +1,2 @@
+# playwright-saucedemo-test
+This is the repository of Swag Labs testingEnd-to-end (E2E) automated testing suite for the Sauce Demo (Swag Labs) web application, built using Playwright and TypeScript using Playwright.
