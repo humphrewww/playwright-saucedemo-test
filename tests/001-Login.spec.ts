@@ -43,8 +43,8 @@ test("Invalid Login", async ({ page }) => {
   //Expect to have the error message
   console.log("Verifying error message appears...");
   const errorMessage = page.locator('[data-test="error"]');
-  const actualErrorText1 = await errorMessage.innerText();
-  console.log(`Assertion Message: ${actualErrorText1}`);
+  const actualErrorText = await errorMessage.innerText();
+  console.log(`Assertion Message: ${actualErrorText}`);
   await expect(errorMessage).toBeVisible();
   await expect(errorMessage).toHaveText(
     "Epic sadface: Username and password do not match any user in this service",
@@ -70,8 +70,8 @@ test("Empty Username", async ({ page }) => {
   //Expect to have the error message
   console.log("Verifying empty username error message...");
   const errorMessage = page.locator('[data-test="error"]');
-  const actualErrorText2 = await errorMessage.innerText();
-  console.log(`Assertion Message: ${actualErrorText2}`);
+  const actualErrorText = await errorMessage.innerText();
+  console.log(`Assertion Message: ${actualErrorText}`);
   await expect(errorMessage).toBeVisible();
   await expect(errorMessage).toHaveText("Epic sadface: Username is required");
   await page.waitForTimeout(3000);
@@ -95,8 +95,8 @@ test("Empty Password", async ({ page }) => {
   //Expect to have the error message
   console.log("Verifying empty password error message...");
   const errorMessage = page.locator('[data-test="error"]');
-  const actualErrorText3 = await errorMessage.innerText();
-  console.log(`Assertion Message: ${actualErrorText3}`);
+  const actualErrorText = await errorMessage.innerText();
+  console.log(`Assertion Message: ${actualErrorText}`);
   await expect(errorMessage).toBeVisible();
   await expect(errorMessage).toHaveText("Epic sadface: Password is required");
   await page.waitForTimeout(3000);
@@ -124,8 +124,8 @@ test("Locked Out User", async ({ page }) => {
   //Expect to have error message
   console.log("Verifying locked out error message...");
   const errorMessage = page.locator('[data-test="error"]');
-  const actualErrorText4 = await errorMessage.innerText();
-  console.log(`Assertion Message: ${actualErrorText4}`);
+  const actualErrorText = await errorMessage.innerText();
+  console.log(`Assertion Message: ${actualErrorText}`);
   await expect(errorMessage).toBeVisible();
   await expect(errorMessage).toHaveText(
     "Epic sadface: Sorry, this user has been locked out.",
