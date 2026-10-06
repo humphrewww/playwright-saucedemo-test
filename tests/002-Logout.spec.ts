@@ -23,6 +23,7 @@ test("Logout", async ({ page }) => {
 
   //Expect to have the link on the homepage
   console.log("Verifying navigation to inventory page...");
+  console.log(`Assertion Message: URL is ${page.url()}`);
   await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
 
   //Click the Menu Button
@@ -37,6 +38,7 @@ test("Logout", async ({ page }) => {
 
   //Expect to have the link on the login page
   console.log("Verifying successful logout redirect...");
+  console.log(`Assertion Message: URL is ${page.url()}`);
   await expect(page).toHaveURL("https://www.saucedemo.com/");
   await page.waitForTimeout(3000);
   console.log("--- Logout test finished ---");
