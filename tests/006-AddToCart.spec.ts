@@ -33,12 +33,30 @@ test("Add to Cart", async ({ page }) => {
     "sauce-labs-bolt-t-shirt",
     "sauce-labs-fleece-jacket",
     "sauce-labs-onesie",
-    "test-all-the-things-t-shirt",
+    "test.allthethings()-t-shirt-(red)",
   ];
 
   for (const item of items) {
     await page.locator(`[data-test="add-to-cart-${item}"]`).click();
   }
 
+  // Assert the cart badge shows the correct number of items
+  console.log("Verifying cart badge count...");
+  const cartBadgeAfterAdding = page.locator(
+    '[data-test="shopping-cart-badge"]',
+  );
+  await expect(cartBadgeAfterAdding).toHaveText(items.length.toString());
+
   await page.waitForTimeout(3000);
+
+  // Removing the items in the cart
+  console.log("Removing all items from cart...");
+  for (const item of items) {
+    await page.locator(`[data-test="remove-${item}"]`).click();
+  }
+
+  // Assert the cart badge is removed when the cart is empty
+  console.log("Verifying cart badge is removed...");
+  const cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+  await expect(cartBadge).toBeHidden();
 });
