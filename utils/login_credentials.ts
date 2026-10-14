@@ -11,3 +11,9 @@ export const loginCredentials = {
   password: "secret_sauce",
   invalidPassword: "invalid_password",
 };
+
+export const checkoutInfo = {
+  firstName: "Juan",
+  lastName: "Dela Cruz",
+  postalCode: "1234",
+};
